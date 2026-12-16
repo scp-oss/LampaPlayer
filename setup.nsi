@@ -4,7 +4,7 @@ SetCompressor /SOLID lzma
 !include "Sections.nsh"
 !include "LogicLib.nsh"
 !define APP "Lampa → внешний плеер"
-!define VER "1.6.0"
+!define VER "1.6.1"
 !define UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\LampaPlayer"
 !define PLUGIN "https://scp-oss.github.io/LampaPlayer/ext-player.js"
 !define HOWTO "https://github.com/scp-oss/LampaPlayer#установка"
@@ -14,7 +14,7 @@ RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\LampaVLC"
 Icon "app.ico"
 UninstallIcon "app.ico"
-VIProductVersion "1.6.0.0"
+VIProductVersion "1.6.1.0"
 VIAddVersionKey "ProductName" "Lampa Player"
 VIAddVersionKey "FileDescription" "Lampa → внешний плеер (установщик)"
 VIAddVersionKey "FileVersion" "${VER}"
@@ -31,10 +31,10 @@ VIAddVersionKey "LegalCopyright" "MIT"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_TITLE "Осталось добавить плагин в Lampa"
-!define MUI_FINISHPAGE_TEXT "Lampa → Настройки → Расширения → Добавить плагин →$\r$\n${PLUGIN}$\r$\n(ссылка уже в буфере обмена)$\r$\n$\r$\nЗатем Настройки → Плеер → «Тип плеера (Windows)» → выбрать плеер.$\r$\n$\r$\nПри первом видео браузер спросит «Открыть приложение Lampa Player?» — «Открыть» (на https://lampa.mx можно отметить «Всегда разрешать»)."
+!define MUI_FINISHPAGE_TEXT "Lampa → Настройки → Расширения → Добавить плагин:$\r$\n${PLUGIN}$\r$\n(ссылка уже в буфере обмена)$\r$\n$\r$\nПотом: Настройки → Плеер → «Тип плеера (Windows)»."
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_FUNCTION OpenHowto
-!define MUI_FINISHPAGE_RUN_TEXT "Открыть инструкцию на GitHub (как добавить плагин)"
+!define MUI_FINISHPAGE_RUN_TEXT "Открыть инструкцию на GitHub"
 !insertmacro MUI_PAGE_FINISH
 !define MUI_UNCONFIRMPAGE_TEXT_TOP "Будут удалены ссылки lampavlc:// и файлы программы (и mpv, если его ставил этот установщик). Плагин удалите в Lampa: Настройки → Расширения."
 !insertmacro MUI_UNPAGE_CONFIRM
