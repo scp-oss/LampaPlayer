@@ -29,7 +29,6 @@
     var windows = /Windows/i.test(navigator.userAgent);
     var nativeApp = Lampa.Platform && (Lampa.Platform.desktop && Lampa.Platform.desktop() || Lampa.Platform.is('android') || Lampa.Platform.is('apple') || Lampa.Platform.is('apple_tv'));
     if (!windows || nativeApp) return;
-    document.documentElement.setAttribute('data-lampa-ext-player-plugin', '1'); // расширение «Lampa → плеер» уступает плагину
 
     // Три выбора, как на Mac: обычное видео, IPTV, торренты — в начале раздела «Плеер».
     var T = function (k, d) { try { var t = Lampa.Lang.translate(k); return t && t !== k ? t : d; } catch (e) { return d; } };
