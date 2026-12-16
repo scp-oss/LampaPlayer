@@ -1,4 +1,4 @@
-# Lampa Player: скачать и поставить плеер с официального источника.
+﻿# Lampa Player: скачать и поставить плеер с официального источника.
 #   install-player.ps1 -Player mpv|vlc|mpc-hc|mpc-be|potplayer|kmplayer [-DryRun]
 # mpv ставится без прав администратора в %LOCALAPPDATA%\Programs\mpv (portable-сборка shinchiro).
 # Остальные — официальным установщиком (Windows спросит права администратора).
@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072 } catch {}
 $UA = 'LampaPlayer-Setup'   # Windows PowerShell 5.1 не даёт задать User-Agent через -Headers
 $ProgressPreference = 'SilentlyContinue'   # иначе в 5.1 скачивание в разы медленнее
-$log = Join-Path $env:LOCALAPPDATA 'LampaVLC\install-player.log'
+$log = Join-Path $env:LOCALAPPDATA 'LampaPlayer\install-player.log'
 try { Start-Transcript -Path $log -Append | Out-Null } catch {}
 $pages = @{ 'mpv' = 'https://github.com/shinchiro/mpv-winbuild-cmake/releases/latest'; 'vlc' = 'https://www.videolan.org/vlc/download-windows.html'
   'mpc-hc' = 'https://github.com/clsid2/mpc-hc/releases/latest'; 'mpc-be' = 'https://github.com/Aleksoid1978/MPC-BE/releases/latest'

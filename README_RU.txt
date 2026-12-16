@@ -10,7 +10,7 @@
  При первом видео браузер спросит «Открыть приложение Lampa Player?» -> «Открыть».
  На https://lampa.mx можно отметить «Всегда разрешать» (на http такой галочки нет).
 
-ЕСЛИ ПЛЕЕР НЕ НАЙДЕН: создайте %LOCALAPPDATA%\LampaVLC\players.txt со строкой вида
+ЕСЛИ ПЛЕЕР НЕ НАЙДЕН: создайте %LOCALAPPDATA%\LampaPlayer\players.txt со строкой вида
  mpv=D:\Apps\mpv\mpv.exe      (имена: vlc, mpv, mpc-hc, mpc-be, potplayer, kmplayer)
 
 ЧТО ДЕЛАЕТ: фильм/серия -> выбранный плеер (у VLC и mpv с названием; у сериала следующие серии в очереди/плейлисте,

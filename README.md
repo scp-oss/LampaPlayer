@@ -23,14 +23,14 @@
 При первом видео браузер спросит «Открыть приложение Lampa Player?» — «Открыть».
 Если открывать Lampa по **https**://lampa.mx, можно отметить «Всегда разрешать».
 
-Плеер стоит в нестандартной папке — создайте `%LOCALAPPDATA%\LampaVLC\players.txt` со строкой вида
+Плеер стоит в нестандартной папке — создайте `%LOCALAPPDATA%\LampaPlayer\players.txt` со строкой вида
 `mpv=D:\Apps\mpv\mpv.exe` (имена: vlc, mpv, mpc-hc, mpc-be, potplayer, kmplayer).
 
 ## Удаление
 
 - Параметры → Приложения → «Lampa → внешний плеер», или
 - Пуск → Lampa Player → «Удалить Lampa Player», или
-- `%LOCALAPPDATA%\LampaVLC\LampaPlayer.exe /uninstall` (без установщика — `windows\uninstall.cmd`).
+- `%LOCALAPPDATA%\LampaPlayer\LampaPlayer.exe /uninstall` (без установщика — `windows\uninstall.cmd`).
 
 mpv, поставленный установщиком, удаляется вместе с ним. Плагин удалите в Lampa: Настройки → Расширения.
 

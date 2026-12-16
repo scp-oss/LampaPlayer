@@ -1,6 +1,6 @@
 @echo off
 rem Lampa Player: registers lampavlc:// for the current user (no admin rights needed)
-set "D=%LOCALAPPDATA%\LampaVLC"
+set "D=%LOCALAPPDATA%\LampaPlayer"
 if not exist "%D%" mkdir "%D%"
 copy /y "%~dp0open.ps1" "%D%\" >nul
 copy /y "%~dp0LampaPlayer.exe" "%D%\" >nul

@@ -40,7 +40,8 @@ $P = $players[$player]
 function TP($p) { try { [bool]($p -and (Test-Path -LiteralPath $p)) } catch { $false } }
 function Find-Player($id, $P) {
   # 1) свой путь из players.txt
-  $cfg = if ($LA) { Join-Path $LA 'LampaVLC\players.txt' } else { $null }
+  $cfg = if ($LA) { Join-Path $LA 'LampaPlayer\players.txt' } else { $null }
+  if ($LA -and -not (TP $cfg)) { $cfg = Join-Path $LA 'LampaVLC\players.txt' }
   if (TP $cfg) {
     foreach ($l in Get-Content $cfg -Encoding UTF8) { if ($l -match "^\s*$([regex]::Escape($id))\s*=\s*(.+?)\s*$" -and (TP $Matches[1])) { return $Matches[1] } }
   }
