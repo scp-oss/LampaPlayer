@@ -27,7 +27,8 @@
 |---|---|
 | `ext-player.js` | плагин Lampa (GitHub Pages; копия в `lampa-plugin/`) |
 | `extension/` | расширение браузера (MV3) |
-| `windows/open.ps1`, `launcher.vbs` | обработчик `lampavlc://`: принимает только http(s)-ссылки, плеер — только из списка |
+| `windows/LampaPlayer.exe` (исходник `src/`) | обработчик `lampavlc://` (в окне браузера — «Lampa Player»); `/register`, `/uninstall` |
+| `windows/open.ps1` | запуск плеера: принимает только http(s)-ссылки, плеер — только из списка |
 | `windows/install.cmd`, `uninstall.cmd` | установка без установщика |
 | `setup.nsi` | установщик NSIS |
 | `README_RU.txt` | подробная инструкция (кладётся в установщик) |
@@ -40,4 +41,9 @@ docker run --rm -v "$PWD:/w" -w /w debian:stable-slim bash -c "apt-get -qq updat
 
 ## Удаление
 
-Параметры → Приложения → «Lampa → внешний плеер», затем удалить плагин/расширение в Lampa или браузере.
+Любой способ:
+- Параметры → Приложения → «Lampa → внешний плеер» → Удалить;
+- Пуск → Lampa Player → «Удалить Lampa Player»;
+- `%LOCALAPPDATA%\LampaVLC\LampaPlayer.exe /uninstall` или `windows\uninstall.cmd`.
+
+Затем удалите плагин в Lampa (Настройки → Расширения) или расширение в браузере.

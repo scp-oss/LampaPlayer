@@ -33,13 +33,29 @@
 
     // Три выбора, как на Mac: обычное видео, IPTV, торренты — в начале раздела «Плеер».
     var T = function (k, d) { try { var t = Lampa.Lang.translate(k); return t && t !== k ? t : d; } catch (e) { return d; } };
-    var anchor = null;
-    var placeTop = function (item) {
-      var el = item && item[0] ? item : $(item);
-      if (anchor && anchor[0] && anchor[0].isConnected && anchor.parent()[0] === el.parent()[0]) anchor.after(el);
-      else el.parent().prepend(el);
-      anchor = el;
+    // Lampa рисует пункты плагинов в конце раздела; после отрисовки переносим наши три наверх (по порядку).
+    var NAMES = ['ext_player_win', 'ext_player_win_iptv', 'ext_player_win_torrent'];
+    var els = {};
+    var moveTop = function () {
+      var first = els[NAMES[0]];
+      if (!first || !first[0] || !first[0].parentNode) return;
+      var parent = first.parent();
+      for (var i = NAMES.length - 1; i >= 0; i--) {
+        var el = els[NAMES[i]];
+        if (el && el[0] && el[0].parentNode === parent[0]) parent.prepend(el);
+      }
     };
+    var renderer = function (name) {
+      return function (item) {
+        els[name] = item && item[0] ? item : $(item);
+        setTimeout(moveTop, 0); setTimeout(moveTop, 50);
+      };
+    };
+    try {
+      Lampa.Settings.listener.follow('open', function (e) {
+        if (e && e.name === 'player') { setTimeout(moveTop, 0); setTimeout(moveTop, 100); }
+      });
+    } catch (e) {}
     [
       ['ext_player_win', T('settings_player_type', 'Тип плеера'), T('settings_player_type_descr', 'Каким плеером воспроизводить видео')],
       ['ext_player_win_iptv', T('settings_player_iptv_type', 'Тип плеера для IPTV'), ''],
@@ -49,7 +65,7 @@
         component: 'player',
         param: { name: x[0], type: 'select', values: PLAYERS, default: 'inner' },
         field: { name: x[1] + ' (Windows)', description: (x[2] ? x[2] + '. ' : '') + 'Внешний плеер запускается через LampaPlayer-Setup.exe.' },
-        onRender: placeTop
+        onRender: renderer(x[0])
       });
     });
     var chosen = function (kind) {

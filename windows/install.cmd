@@ -1,14 +1,14 @@
 @echo off
-rem Lampa -> VLC: registers lampavlc:// for the current user (no admin rights needed)
+rem Lampa Player: registers lampavlc:// for the current user (no admin rights needed)
 set "D=%LOCALAPPDATA%\LampaVLC"
 if not exist "%D%" mkdir "%D%"
 copy /y "%~dp0open.ps1" "%D%\" >nul
-copy /y "%~dp0launcher.vbs" "%D%\" >nul
-reg add "HKCU\Software\Classes\lampavlc" /ve /d "URL:Lampa VLC" /f >nul
-reg add "HKCU\Software\Classes\lampavlc" /v "URL Protocol" /d "" /f >nul
-reg add "HKCU\Software\Classes\lampavlc\shell\open\command" /ve /d "wscript.exe \"%D%\launcher.vbs\" \"%%1\"" /f >nul
+copy /y "%~dp0LampaPlayer.exe" "%D%\" >nul
+del /q "%D%\launcher.vbs" 2>nul
+"%D%\LampaPlayer.exe" /register
 echo.
-echo Lampa -^> player installed: %D%
-echo Now load the browser extension (folder "extension"), pick your player in its popup (folder "extension") and open lampa.mx
+echo Lampa Player installed: %D%
+echo Lampa: Settings - Extensions - add plugin https://scp-oss.github.io/LampaPlayer/ext-player.js
+echo then Settings - Player - "(Windows)" and pick your player. Uninstall: uninstall.cmd
 echo.
 pause
