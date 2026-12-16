@@ -6,14 +6,17 @@
 param([Parameter(Mandatory)][ValidateSet('mpv','vlc','mpc-hc','mpc-be','potplayer','kmplayer')][string]$Player, [switch]$DryRun)
 $ErrorActionPreference = 'Stop'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072 } catch {}
-$UA = @{ 'User-Agent' = 'LampaPlayer-Setup' }
+$UA = 'LampaPlayer-Setup'   # Windows PowerShell 5.1 не даёт задать User-Agent через -Headers
+$ProgressPreference = 'SilentlyContinue'   # иначе в 5.1 скачивание в разы медленнее
+$log = Join-Path $env:LOCALAPPDATA 'LampaVLC\install-player.log'
+try { Start-Transcript -Path $log -Append | Out-Null } catch {}
 $pages = @{ 'mpv' = 'https://github.com/shinchiro/mpv-winbuild-cmake/releases/latest'; 'vlc' = 'https://www.videolan.org/vlc/download-windows.html'
   'mpc-hc' = 'https://github.com/clsid2/mpc-hc/releases/latest'; 'mpc-be' = 'https://github.com/Aleksoid1978/MPC-BE/releases/latest'
   'potplayer' = 'https://potplayer.tv/'; 'kmplayer' = 'https://www.kmplayer.com/home' }
 $tmp = Join-Path $env:TEMP ("lampaplayer-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
 
 function GhAsset($repo, $rx) {
-  $r = Invoke-RestMethod -UseBasicParsing -Headers $UA "https://api.github.com/repos/$repo/releases/latest"
+  $r = Invoke-RestMethod -UseBasicParsing -UserAgent $UA "https://api.github.com/repos/$repo/releases/latest"
   $a = $r.assets | Where-Object { $_.name -match $rx } | Select-Object -First 1
   if (-not $a) { throw "в последнем релизе $repo нет файла $rx" }
   return $a.browser_download_url
@@ -22,7 +25,7 @@ function Get-File($url, $name) {
   $f = Join-Path $tmp $name
   if ($DryRun) { Write-Output "DOWNLOAD $url"; return $f }
   New-Item -ItemType Directory -Force $tmp | Out-Null
-  Invoke-WebRequest -UseBasicParsing -Headers $UA $url -OutFile $f
+  Invoke-WebRequest -UseBasicParsing -UserAgent $UA $url -OutFile $f
   return $f
 }
 function Run($exe, $args2) {
@@ -73,7 +76,7 @@ try {
       New-Item -Force $k | Out-Null; Set-ItemProperty $k '(default)' (Join-Path $dst 'mpv.exe')
     }
     'vlc' {
-      $html = (Invoke-WebRequest -UseBasicParsing -Headers $UA 'https://get.videolan.org/vlc/last/win64/').Content
+      $html = (Invoke-WebRequest -UseBasicParsing -UserAgent $UA 'https://get.videolan.org/vlc/last/win64/').Content
       $name = [regex]::Matches($html, 'vlc-[\d.]+-win64\.exe(?=")') | Select-Object -First 1
       if (-not $name) { throw "не найден установщик VLC" }
       Run (Get-File "https://get.videolan.org/vlc/last/win64/$($name.Value)" 'vlc-setup.exe') '/S'
