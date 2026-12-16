@@ -93,11 +93,14 @@ try {
     'kmplayer' { throw "у KMPlayer нет постоянной ссылки на установщик" }
   }
   Write-Output "OK $Player"
-  exit 0
+  $rc = 0
 } catch {
   Write-Output "FAIL $Player : $($_.Exception.Message)"
   if (-not $DryRun) { Start-Process $pages[$Player] }
-  exit 1
+  $rc = 1
 } finally {
   if (-not $DryRun -and (Test-Path $tmp)) { Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue }
 }
+# exit внутри try под Start-Transcript в 5.1 даёт «Системная ошибка» — выходим после finally
+try { Stop-Transcript | Out-Null } catch {}
+exit $rc
