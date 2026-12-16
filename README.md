@@ -9,7 +9,7 @@
    (права администратора не нужны; регистрирует ссылки `lampavlc://` для текущего пользователя).
 2. Lampa → Настройки → Расширения → Добавить плагин:
    ```
-   https://cdn.jsdelivr.net/gh/scp-oss/LampaPlayer@main/lampa-plugin/ext-player.js
+   https://scp-oss.github.io/LampaPlayer/ext-player.js
    ```
 3. Lampa → Настройки → Плеер → «Внешний плеер (Windows)» → выбрать плеер (отдельно для видео, IPTV и торрентов).
 
@@ -25,7 +25,7 @@
 
 | Путь | |
 |---|---|
-| `lampa-plugin/ext-player.js` | плагин Lampa |
+| `ext-player.js` | плагин Lampa (GitHub Pages; копия в `lampa-plugin/`) |
 | `extension/` | расширение браузера (MV3) |
 | `windows/open.ps1`, `launcher.vbs` | обработчик `lampavlc://`: принимает только http(s)-ссылки, плеер — только из списка |
 | `windows/install.cmd`, `uninstall.cmd` | установка без установщика |

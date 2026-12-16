@@ -10,7 +10,7 @@ Var BR_opera
 Var BR_brave
 Var BR_vivaldi
 !define APP "Lampa → внешний плеер"
-!define VER "1.4.2"
+!define VER "1.4.3"
 !define UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\LampaPlayer"
 Name "${APP}"
 OutFile "LampaPlayer-Setup-${VER}.exe"
@@ -18,7 +18,7 @@ RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\LampaVLC"
 Icon "app.ico"
 UninstallIcon "app.ico"
-VIProductVersion "1.4.2.0"
+VIProductVersion "1.4.3.0"
 VIAddVersionKey "ProductName" "Lampa Player"
 VIAddVersionKey "FileDescription" "Lampa → внешний плеер (установщик)"
 VIAddVersionKey "FileVersion" "${VER}"
@@ -35,7 +35,7 @@ VIAddVersionKey "LegalCopyright" "MIT"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_TITLE "Осталось выбрать плеер в Lampa"
-!define MUI_FINISHPAGE_TEXT "Проще всего — плагин Lampa (без режима разработчика):$\r$\nLampa → Настройки → Расширения → Добавить плагин →$\r$\nhttps://cdn.jsdelivr.net/gh/scp-oss/LampaPlayer@main/lampa-plugin/ext-player.js$\r$\nзатем Настройки → Плеер → «Внешний плеер (Windows)».$\r$\n(ссылка на плагин уже в буфере обмена)$\r$\n$\r$\nИли расширение браузера: страница расширений → «Режим разработчика» → «Загрузить распакованное» → $INSTDIR\extension$\r$\n$\r$\nПри первом видео браузер спросит «Открыть приложение?» — «Всегда разрешать»."
+!define MUI_FINISHPAGE_TEXT "Проще всего — плагин Lampa (без режима разработчика):$\r$\nLampa → Настройки → Расширения → Добавить плагин →$\r$\nhttps://scp-oss.github.io/LampaPlayer/ext-player.js$\r$\nзатем Настройки → Плеер → «Внешний плеер (Windows)».$\r$\n(ссылка на плагин уже в буфере обмена)$\r$\n$\r$\nИли расширение браузера: страница расширений → «Режим разработчика» → «Загрузить распакованное» → $INSTDIR\extension$\r$\n$\r$\nПри первом видео браузер спросит «Открыть приложение?» — «Всегда разрешать»."
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_FUNCTION OpenBrowsers
 !define MUI_FINISHPAGE_RUN_TEXT "Скопировать ссылку на плагин и открыть выбранное (браузеры, загрузки плееров)"
@@ -171,7 +171,7 @@ FunctionEnd
 
 Function OpenBrowsers
   ; путь к папке расширения — в буфер обмена (PowerShell понимает Unicode-пути)
-  nsExec::Exec `powershell.exe -NoProfile -WindowStyle Hidden -Command "Set-Clipboard -Value 'https://cdn.jsdelivr.net/gh/scp-oss/LampaPlayer@main/lampa-plugin/ext-player.js'"`
+  nsExec::Exec `powershell.exe -NoProfile -WindowStyle Hidden -Command "Set-Clipboard -Value 'https://scp-oss.github.io/LampaPlayer/ext-player.js'"`
   Pop $0
   ExecShell "open" "$INSTDIR\extension"
   !insertmacro OpenIfChosen ${secChrome} $BR_chrome "chrome://extensions"
