@@ -2,7 +2,8 @@
  * Lampa: внешний плеер на Windows (VLC, mpv, MPC-HC, MPC-BE, PotPlayer, KMPlayer) — как выбор плеера на Mac.
  * Настройки -> Плеер -> «Тип плеера (Windows)», «… для IPTV», «… для торрентов» (в начале раздела, как на Mac). Запуск идёт через ссылку lampavlc://, которую
  * регистрирует LampaPlayer-Setup.exe (один раз, без прав администратора).
- * Плагин работает только в браузере на Windows; в приложениях Lampa (Android, Apple, NW) ничего не меняет.
+ * Плагин работает только в браузере на ПК с Windows (проверка ОС по userAgent и navigator.platform);
+ * на Android (в т.ч. «версия для ПК»), ТВ, Apple, Linux и в приложениях Lampa он ничего не добавляет и не перехватывает.
  */
 (function () {
   'use strict';
@@ -25,10 +26,23 @@
     Lampa.Noty.show('Открываю в ' + PLAYERS[player] + '…');
   }
 
+  // Только браузер на ПК с Windows. Android/ТВ/Apple/Linux и приложения Lampa — выход без изменений,
+  // в т.ч. браузер Android в режиме «версия для ПК» (UA подменяется, а navigator.platform — нет).
+  function isWindowsPC() {
+    var ua = navigator.userAgent || '';
+    var plat = String((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '');
+    if (!/Windows NT/i.test(ua) || !/^Win/i.test(plat)) return false;
+    if (/Android|lampa_client|Linux|CrKey|Tizen|Web0S|webOS|SmartTV|SMART-TV|Xbox|iPhone|iPad|Macintosh/i.test(ua)) return false;
+    if (navigator.userAgentData && navigator.userAgentData.mobile) return false;
+    try {
+      var P = Lampa.Platform;
+      if (P && ((P.desktop && P.desktop()) || P.is('android') || P.is('apple') || P.is('apple_tv') || P.is('tizen') || P.is('webos') || P.is('orsay') || P.is('netcast') || (P.tv && P.tv()))) return false;
+    } catch (e) {}
+    return true;
+  }
+
   function start() {
-    var windows = /Windows/i.test(navigator.userAgent);
-    var nativeApp = Lampa.Platform && (Lampa.Platform.desktop && Lampa.Platform.desktop() || Lampa.Platform.is('android') || Lampa.Platform.is('apple') || Lampa.Platform.is('apple_tv'));
-    if (!windows || nativeApp) return;
+    if (!isWindowsPC()) return;
 
     // Три выбора, как на Mac: обычное видео, IPTV, торренты — в начале раздела «Плеер».
     var T = function (k, d) { try { var t = Lampa.Lang.translate(k); return t && t !== k ? t : d; } catch (e) { return d; } };
@@ -80,7 +94,7 @@
     };
     Lampa.Player.listener.follow('create', function (e) {
       var d = e && e.data;
-      var player = d && chosen(d.torrent_hash ? 'torrent' : '');
+      var player = d && isWindowsPC() && chosen(d.torrent_hash ? 'torrent' : '');
       if (!player || typeof d.url !== 'string' || /youtube\.com|youtu\.be/i.test(d.url)) return;
       var first = playable(d.url);
       if (!first) return;
@@ -101,7 +115,7 @@
     // IPTV запускается отдельно (Player.iptv) и событие create не шлёт.
     var origIptv = Lampa.Player.iptv;
     Lampa.Player.iptv = function (data) {
-      var player = chosen('iptv'), u = data && playable(data.url);
+      var player = isWindowsPC() && chosen('iptv'), u = data && playable(data.url);
       if (!player || !u) return origIptv.apply(this, arguments);
       launch(player, [u], String(data.title || data.name || '').replace(/<[^>]+>/g, '').trim());
     };
