@@ -4,7 +4,8 @@ SetCompressor /SOLID lzma
 !include "Sections.nsh"
 !include "LogicLib.nsh"
 !define APP "Lampa → внешний плеер"
-!define VER "1.6.4"
+!define VER "1.6.5"
+!define AUTOLAUNCH '[{"allowed_origins":["http://lampa.mx","https://lampa.mx","http://lampa.app","https://lampa.app"],"protocol":"lampavlc"}]'
 !define UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\LampaPlayer"
 !define PLUGIN "https://scp-oss.github.io/LampaPlayer/ext-player.js"
 !define HOWTO "https://github.com/scp-oss/LampaPlayer#установка"
@@ -14,7 +15,7 @@ RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\LampaPlayer"
 Icon "app.ico"
 UninstallIcon "app.ico"
-VIProductVersion "1.6.4.0"
+VIProductVersion "1.6.5.0"
 VIAddVersionKey "ProductName" "Lampa Player"
 VIAddVersionKey "FileDescription" "Lampa → внешний плеер (установщик)"
 VIAddVersionKey "FileVersion" "${VER}"
@@ -40,6 +41,23 @@ VIAddVersionKey "LegalCopyright" "MIT"
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "Russian"
+
+!macro AutoLaunch KEY
+  ReadRegStr $0 HKCU "${KEY}" "AutoLaunchProtocolsFromOrigins"
+  ${If} $0 == ""
+  ${OrIf} $0 == '${AUTOLAUNCH}'
+    WriteRegStr HKCU "${KEY}" "AutoLaunchProtocolsFromOrigins" '${AUTOLAUNCH}'
+  ${Else}
+    DetailPrint "${KEY}: уже есть своё AutoLaunchProtocolsFromOrigins — не трогаю"
+  ${EndIf}
+!macroend
+!macro UnAutoLaunch KEY
+  ReadRegStr $0 HKCU "${KEY}" "AutoLaunchProtocolsFromOrigins"
+  ${If} $0 == '${AUTOLAUNCH}'
+    DeleteRegValue HKCU "${KEY}" "AutoLaunchProtocolsFromOrigins"
+    DeleteRegKey /ifempty HKCU "${KEY}"
+  ${EndIf}
+!macroend
 
 Section "-Install"
   SetOutPath "$INSTDIR"
@@ -74,6 +92,10 @@ Section "-Install"
   CreateDirectory "$SMPROGRAMS\Lampa Player"
   CreateShortcut "$SMPROGRAMS\Lampa Player\Инструкция.lnk" "$INSTDIR\README_RU.txt"
   CreateShortcut "$SMPROGRAMS\Lampa Player\Удалить Lampa Player.lnk" "$INSTDIR\uninstall.exe"
+  ; Chrome/Edge: lampa.mx открывает lampavlc:// без вопроса «Открыть приложение?» (на http-сайте галки «всегда» нет).
+  ; Политика пользователя; чужое значение не трогаем.
+  !insertmacro AutoLaunch "Software\Policies\Google\Chrome"
+  !insertmacro AutoLaunch "Software\Policies\Microsoft\Edge"
 SectionEnd
 
 !macro GetPlayer ID LABEL
@@ -138,6 +160,8 @@ Function OpenHowto
 FunctionEnd
 
 Section "Uninstall"
+  !insertmacro UnAutoLaunch "Software\Policies\Google\Chrome"
+  !insertmacro UnAutoLaunch "Software\Policies\Microsoft\Edge"
   DeleteRegKey HKCU "Software\Classes\lampavlc"
   DeleteRegKey HKCU "${UNINST}"
   RMDir /r "$SMPROGRAMS\Lampa Player"

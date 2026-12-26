@@ -26,6 +26,8 @@
 Плеер стоит в нестандартной папке — создайте `%LOCALAPPDATA%\LampaPlayer\players.txt` со строкой вида
 `mpv=D:\Apps\mpv\mpv.exe` (имена: vlc, mpv, mpc-hc, mpc-be, potplayer, kmplayer).
 
+Chrome и Edge больше не спрашивают «Открыть приложение Lampa Player?»: установщик ставит политику пользователя `AutoLaunchProtocolsFromOrigins` (lampa.mx и lampa.app → `lampavlc://`). На http://lampa.mx галки «всегда открывать» у Chrome нет — поэтому так. Если у вас уже задано своё значение этой политики, установщик его не меняет. Применяется после перезапуска браузера (проверка — `chrome://policy`).
+
 ## Удаление
 
 - Параметры → Приложения → «Lampa → внешний плеер», или
