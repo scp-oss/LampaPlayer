@@ -16,7 +16,7 @@
    Если плеера на компьютере нет совсем, mpv отмечен сразу.
 2. Lampa → **Настройки → Расширения → Добавить плагин**:
    ```
-   https://scp-oss.github.io/LampaPlayer/ext-player.js
+   https://scp-oss.github.io/ext-player.js
    ```
 3. Lampa → **Настройки → Плеер** → «Тип плеера (Windows)» (отдельно для видео, IPTV и торрентов) → выбрать плеер.
 

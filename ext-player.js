@@ -28,6 +28,23 @@
 
   // Только браузер на ПК с Windows. Android/ТВ/Apple/Linux и приложения Lampa — выход без изменений,
   // в т.ч. браузер Android в режиме «версия для ПК» (UA подменяется, а navigator.platform — нет).
+  // Название в «Расширениях»: Лампа берёт его из списка плагинов, а при добавлении по ссылке оно пустое.
+  // Плагин находит себя в списке по ссылке и вписывает название и автора (один раз, своё имя пользователя не трогает).
+  function selfName() {
+    try {
+      Lampa.Manifest.plugins = { type: 'other', name: 'Внешний плеер Windows (LampaPlayer)', description: 'VLC, mpv, MPC, PotPlayer на ПК с Windows', author: '@scp-oss' };
+    } catch (e) {}
+    try {
+      var list = Lampa.Plugins.get(), changed = false;
+      list.forEach(function (p) {
+        if (p && typeof p.url === 'string' && /ext-player\.js(\?|$)/i.test(p.url) && (!p.name || p.name === p.url)) {
+          p.name = 'Внешний плеер Windows (LampaPlayer)'; p.author = '@scp-oss'; changed = true;
+        }
+      });
+      if (changed) Lampa.Plugins.save();
+    } catch (e) {}
+  }
+
   function isWindowsPC() {
     var ua = navigator.userAgent || '';
     var plat = String((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '');
@@ -42,6 +59,7 @@
   }
 
   function start() {
+    selfName();
     if (!isWindowsPC()) return;
 
     // Три выбора, как на Mac: обычное видео, IPTV, торренты — в начале раздела «Плеер».

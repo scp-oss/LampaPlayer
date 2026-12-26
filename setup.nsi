@@ -7,7 +7,7 @@ SetCompressor /SOLID lzma
 !define VER "1.6.5"
 !define AUTOLAUNCH '[{"allowed_origins":["http://lampa.mx","https://lampa.mx","http://lampa.app","https://lampa.app"],"protocol":"lampavlc"}]'
 !define UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\LampaPlayer"
-!define PLUGIN "https://scp-oss.github.io/LampaPlayer/ext-player.js"
+!define PLUGIN "https://scp-oss.github.io/ext-player.js"
 !define HOWTO "https://github.com/scp-oss/LampaPlayer#установка"
 Name "${APP}"
 OutFile "LampaPlayer-Setup-${VER}.exe"
